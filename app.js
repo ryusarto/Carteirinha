@@ -10,6 +10,29 @@
   let side = 'front';
   let currentPage = 'wallet';
   let toastTimeout;
+  const qrPatterns = Array.from({ length: 8 }, (_, index) => `assets/qr-${index}.svg`);
+  const qrPreloads = qrPatterns.map((source) => { const image = new Image(); image.src = source; return image; });
+  const qrIntervalMs = 2000;
+  let qrIndex = 0;
+  let qrTimer = null;
+  function rotateQr() {
+    qrIndex = (qrIndex + 1) % qrPatterns.length;
+    $('#rotating-qr').src = qrPatterns[qrIndex];
+  }
+  function updateQrTimer() {
+    clearInterval(qrTimer);
+    qrTimer = null;
+    if (currentPage === 'qr' && !document.hidden) qrTimer = setInterval(rotateQr, qrIntervalMs);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && currentPage === 'qr') rotateQr();
+    updateQrTimer();
+  });
+  $('#sync-qr').addEventListener('click', () => {
+    rotateQr();
+    updateQrTimer();
+    $('#sync-status').textContent = `Código sincronizado às ${new Date().toLocaleTimeString('pt-BR')}.`;
+  });
 
   function showToast(message) {
     clearTimeout(toastTimeout);
@@ -84,6 +107,8 @@
   function navigate(page, updateHash = true) {
     if (!['wallet', 'home', 'offers', 'qr'].includes(page)) page = 'wallet';
     currentPage = page;
+    document.body.classList.toggle('qr-mode', page === 'qr');
+    updateQrTimer();
     ['wallet', 'home', 'offers', 'qr'].forEach((name) => { $(`#${name}-page`).hidden = name !== page; });
     $$('.bottom-nav button').forEach((button) => {
       const active = button.dataset.page === page;
@@ -207,22 +232,6 @@
   });
   renderOffers();
 
-  const publicUrl = 'https://ryusarto.github.io/Carteirinha/';
-  $('#share-button').addEventListener('click', async () => {
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: 'Minha carteirinha digital', text: 'Minha carteirinha digital UNICID.', url: publicUrl });
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(publicUrl);
-        $('#share-status').textContent = 'Link copiado para compartilhar.';
-      } else {
-        $('#share-status').textContent = publicUrl;
-      }
-    } catch (error) {
-      if (error.name !== 'AbortError') $('#share-status').textContent = publicUrl;
-    }
-  });
-
   let offlineReady = false;
   function updateConnectionStatus() {
     $('#connection-status').textContent = offlineReady
@@ -242,7 +251,7 @@
     });
     $('#connection-status').textContent = 'Preparando acesso offline…';
     try {
-      await navigator.serviceWorker.register('./sw.js?v=0.3.0', { scope: './', updateViaCache: 'none' });
+      await navigator.serviceWorker.register('./sw.js?v=0.4.0', { scope: './', updateViaCache: 'none' });
       await navigator.serviceWorker.ready;
       offlineReady = true;
       updateConnectionStatus();

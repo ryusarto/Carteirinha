@@ -12,9 +12,9 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=0.3.0">
-  <script src="student.js?v=0.3.0" defer></script>
-  <script src="app.js?v=0.3.0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=0.4.0">
+  <script src="student.js?v=0.4.0" defer></script>
+  <script src="app.js?v=0.4.0" defer></script>
 </head>
 <body>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -87,10 +87,16 @@
         <div class="offer-filters" role="group" aria-label="Filtrar ofertas"><button data-category="all" class="active" aria-pressed="true">Todas</button><button data-category="food" aria-pressed="false">Alimentação</button><button data-category="culture" aria-pressed="false">Cultura</button><button data-category="education" aria-pressed="false">Educação</button><button data-category="wellness" aria-pressed="false">Bem-estar</button></div>
         <p class="offers-count" id="offers-count" role="status" aria-live="polite"></p><div class="offers-list" id="offers-list"></div>
       </section>
-      <section class="secondary-page" id="qr-page" aria-labelledby="qr-title" hidden>
-        <p class="eyebrow">SUA IDENTIDADE DIGITAL</p><h1 id="qr-title">Meu QR Code</h1><p class="secondary-description">Sua carteirinha, pronta para compartilhar.</p>
-        <div class="qr-panel"><div class="qr-student"><span class="mini-avatar"><svg viewBox="300 720 820 1120" role="img" aria-label="Foto de Henrique"><image href="assets/henrique.jpg" width="1290" height="2293"/></svg></span><strong data-field="nome"></strong><span>UNICID · Fonoaudiologia</span></div><a class="qr-image-link" href="https://ryusarto.github.io/Carteirinha/" aria-label="Abrir o site da carteirinha"><img class="qr-image" src="assets/carteirinha-qr.svg" width="248" height="248" alt="QR Code para https://ryusarto.github.io/Carteirinha/"></a><p class="qr-instruction">Aponte a câmera para abrir<br>sua carteirinha digital.</p><span class="qr-id">RGM <span data-field="rgm"></span></span></div>
-        <button class="primary-button" id="share-button">Compartilhar carteirinha<svg><use href="#i-arrow"/></svg></button><p class="local-note" id="share-status" role="status" aria-live="polite">Seu campus sempre com você.</p>
+      <section class="reader-page" id="qr-page" aria-labelledby="qr-title" hidden>
+        <h1 id="qr-title">Aproxime no Leitor</h1>
+        <div class="reader-frame">
+          <a class="qr-image-link" href="https://ryusarto.github.io/Carteirinha/" aria-label="Abrir o site da carteirinha"><img class="qr-image" id="rotating-qr" src="assets/qr-0.svg" width="260" height="260" alt="QR Code para abrir o site da carteirinha"></a>
+          <span class="reader-corner top-left" aria-hidden="true"></span><span class="reader-corner top-right" aria-hidden="true"></span><span class="reader-corner bottom-left" aria-hidden="true"></span><span class="reader-corner bottom-right" aria-hidden="true"></span>
+        </div>
+        <div class="reader-help"><svg viewBox="0 0 76 100" aria-hidden="true"><rect x="28" y="5" width="36" height="65" rx="5"/><path d="M38 6v5h16V6M33 82c1-6 8-11 11-17l5-11c2-5-3-8-6-4L30 65M17 92V71c0-5 1-8 4-13l8-14M7 93V73c0-7 1-10 5-16l10-16M35 96l2-9"/><path d="M36 23h8v8h-8zM51 23h7v8h-7zM36 38h8v8h-8zM51 38h3v4h4v4h-7z"/></svg><p>Para melhor leitura,<br>mantenha uma distância<br>de 10 a 15 cm do leitor.</p></div>
+        <button class="reader-sync" id="sync-qr">Se estiver com algum problema na leitura, pressione<br class="wide-break"> aqui para sincronizar.</button>
+        <span class="sr-only" id="sync-status" role="status" aria-live="polite"></span>
+        <div class="qr-social-banner"><p><strong>Fique por dentro</strong> de todas as<br>novidades da sua carteirinha</p><span>Siga nosso perfil no insta! <strong>@carteirinha.oficial</strong></span><span class="banner-outline" aria-hidden="true"></span><svg class="banner-heart" viewBox="0 0 90 100" aria-hidden="true"><path d="M15 7h60a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H54L42 96 33 81H15a8 8 0 0 1-8-8V15a8 8 0 0 1 8-8Z" fill="#f3966e"/><path d="M45 32c-12-17-32 1 0 24 32-23 12-41 0-24Z" fill="#fff"/></svg></div>
       </section>
     </main>
 
@@ -98,7 +104,7 @@
       <button data-page="home"><svg><use href="#i-home"/></svg><span>Início</span></button>
       <button data-page="wallet" class="active" aria-current="page"><svg><use href="#i-card"/></svg><span>Carteirinha<br>digital</span></button>
       <button data-page="offers"><svg><use href="#i-gift"/></svg><span>Ofertas</span></button>
-      <button data-page="qr"><svg><use href="#i-qr"/></svg><span>QR Code</span></button>
+      <button data-page="qr" aria-label="QR Code"><svg><use href="#i-qr"/></svg><span>QRCode</span></button>
     </nav>
   </div>
   <dialog id="physical-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon"><svg><use href="#i-card"/></svg></span><button class="icon-button" id="close-dialog" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div><p class="eyebrow">CARTEIRINHA FÍSICA</p><h2 id="dialog-title">Sua carteirinha, também no bolso.</h2><p id="physical-description">Confirme seus dados para solicitar sua carteirinha física.</p><dl class="request-details"><div><dt>Estudante</dt><dd data-field="nome"></dd></div><div><dt>Matrícula</dt><dd data-field="rgm"></dd></div><div><dt>Retirada</dt><dd>Central de Atendimento ao Aluno</dd></div></dl><div class="request-progress" id="request-progress" hidden><svg><use href="#i-check"/></svg><span><strong>Solicitação recebida</strong><span>Em preparação · acompanhe por aqui</span></span></div><button class="primary-button" id="confirm-dialog">Confirmar solicitação<svg><use href="#i-check"/></svg></button></dialog>

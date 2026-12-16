@@ -60,3 +60,13 @@ A interface não exibe rótulos de protótipo, teste ou futura integração. Iss
 O QR foi gerado com qrcode 8.3 e a leitura do SVG renderizado foi verificada com ZXing. Não há dependência dessas bibliotecas em tempo de execução. O arquivo estático é incluído no pacote offline.
 
 Migração de atualização verificada: navegador Chromium inicialmente com os arquivos e o cache reais da versão 0.2; abertura do link `?v=0.3.0`; substituição do worker, carregamento das quatro ofertas e reabertura offline com QR Code.
+
+## Tela do leitor (0.4)
+
+Referência visual e temporal: vídeo IMG_4483.MOV fornecido pelo usuário (3,92 s). A tela QR reproduz o título Aproxime no Leitor, moldura com quatro cantos laranja, instrução de distância de 10 a 15 cm, sincronização manual e banner sobre a navegação. Foto, nome, cartão branco e botão de compartilhamento foram removidos dessa tela para corresponder à referência. A interface do iOS, incluindo a bolha do AssistiveTouch, não faz parte do aplicativo.
+
+O desenho do código muda a cada 2 segundos enquanto a página QR está visível. A sincronização muda o padrão imediatamente e reinicia o intervalo. Navegar para outra tela ou deixar o aplicativo em segundo plano pausa a rotação. São oito máscaras válidas de um QR com o mesmo conteúdo: https://ryusarto.github.io/Carteirinha/. As máscaras mudam o desenho sem criar tokens de acesso ou modificar o destino. Todas foram verificadas por leitura com ZXing a 233 px e ficam em cache para uso offline.
+
+A publicação 0.4 usa 20 recursos no cache. Verificações realizadas em WebKit e Chromium: rotação automática, sincronização, pausa ao sair da página, retomada, quatro tamanhos de tela, banner sem sobrepor o botão de sincronização, redução de movimento e leitura das oito imagens offline. Ofertas e frente/verso continuam operantes.
+
+Abra https://ryusarto.github.io/Carteirinha/?v=0.4.0#qr para carregar diretamente a tela atualizada.

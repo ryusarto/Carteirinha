@@ -9,6 +9,7 @@ const files = [
   'index.html', 'styles.css', 'app.js', 'student.js', 'manifest.webmanifest',
   'assets/henrique.jpg', 'assets/icon.svg', 'assets/apple-touch-icon.png',
   'assets/icon-192.png', 'assets/icon-512.png', 'assets/carteirinha-qr.svg',
+  ...Array.from({ length: 8 }, (_, index) => `assets/qr-${index}.svg`),
 ];
 await rm(output, { recursive: true, force: true });
 await mkdir(resolve(output, 'assets'), { recursive: true });
