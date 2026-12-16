@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Carteirinha">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Protótipo da carteirinha digital de Henrique Ryu Sartorelli Uchiyama.">
+  <title>Carteirinha digital · Henrique</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="student.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 1 7M20 3v6h-6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="2"/><path d="M8 16c0-4 8-4 8 0M10 19h4"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C3 9 5 0 9 4l3 4Zm0 0c9 1 7-8 3-4l-3 4Z"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4h-3v3h-4M21 21h.01"/></symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4M20 8l-2-2M4 16l2 2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="unicid" viewBox="0 0 100 100"><path d="M54 7 68 89 9 40 91 30 25 91Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="icon-button" id="back-button" aria-label="Voltar para o início"><svg><use href="#i-back"/></svg></button>
+      <a class="wordmark" href="#carteirinha" aria-label="Carteirinha, início"><span class="brand-mark" aria-hidden="true"><span></span></span>carteirinha</a>
+      <button class="icon-button" id="refresh-button" aria-label="Atualizar carteirinha"><svg><use href="#i-refresh"/></svg></button>
+    </header>
+
+    <main id="main-content">
+      <section class="wallet-page" id="wallet-page" aria-labelledby="page-title">
+        <div class="page-heading"><div><p class="eyebrow">SEMPRE COM VOCÊ</p><h1 id="page-title">Carteirinha digital</h1></div><span class="test-badge"><span></span>Protótipo</span></div>
+        <div class="card-stage" id="card-stage">
+          <div class="card-orientation">
+            <button class="student-card" id="student-card" aria-label="Carteirinha, frente. Toque para mostrar o verso." aria-pressed="false" aria-describedby="card-hint">
+              <span class="card-flipper"><span class="card-face card-front" id="card-front">
+                <span class="university"><svg aria-hidden="true"><use href="#unicid"/></svg><span><strong>UNICID</strong><span>Universidade<br>Cidade de S. Paulo</span></span></span>
+                <span class="portrait"><svg viewBox="300 720 820 1120" role="img" aria-label="Foto de Henrique Ryu Sartorelli Uchiyama"><image href="assets/henrique.jpg" width="1290" height="2293"/></svg></span>
+                <span class="student-name" data-field="nome"></span>
+                <span class="student-course" data-field="curso"></span>
+                <span class="student-rgm">RGM: <span data-field="rgm"></span></span>
+                <span class="student-validity">VALIDADE: <span data-field="validade"></span></span>
+                <span class="card-disclaimer">PROTÓTIPO · DADOS DE TESTE</span>
+              </span>
+              <span class="card-face card-back" id="card-back" aria-hidden="true" inert>
+                <span class="back-copy">Este cartão é de uso pessoal e intransferível. Seu extravio, perda ou roubo deverá ser imediatamente comunicado à Instituição no CAA - Central de Atendimento ao Aluno.<br><br>Se encontrado, favor entregá-lo na portaria da Instituição.</span>
+                <span class="back-footer">PROTÓTIPO · SEM VALIDAÇÃO</span>
+                <span class="back-code">CÓDIGO: <span data-field="codigoValidacao"></span></span>
+                <span class="back-brand">carteirinha</span>
+              </span></span>
+            </button>
+          </div>
+        </div>
+        <div class="card-controls">
+          <div class="side-selector" role="group" aria-label="Lado da carteirinha"><button class="side-dot active" data-side="front" aria-label="Mostrar frente" aria-pressed="true"></button><button class="side-dot" data-side="back" aria-label="Mostrar verso" aria-pressed="false"></button></div>
+          <button class="flip-button" id="flip-button"><svg><use href="#i-flip"/></svg><span>Ver verso</span></button>
+          <p class="card-hint" id="card-hint">Toque na carteirinha ou deslize para virar</p>
+        </div>
+        <div class="wallet-actions"><button class="primary-button" id="physical-button">Solicitar carteirinha física<svg><use href="#i-arrow"/></svg></button><p class="local-note" id="connection-status" role="status" aria-live="polite">Seus dados, sempre à mão.</p></div>
+      </section>
+
+      <section class="secondary-page" id="home-page" aria-labelledby="home-title" hidden>
+        <p class="eyebrow">BEM-VINDO AO SEU CAMPUS</p><h1 id="home-title">Olá, Henrique<span class="greeting-dot">.</span></h1><p class="secondary-description">Sua vida universitária em um só lugar.</p>
+        <button class="home-card" id="open-wallet"><svg><use href="#i-card"/></svg><span><strong>Sua carteirinha digital</strong><span>UNICID · Fonoaudiologia</span></span><svg><use href="#i-arrow"/></svg></button>
+        <div class="info-panel"><span class="test-badge"><span></span>Protótipo</span><h2>O começo de uma nova experiência.</h2><p>Esta primeira versão já tem sua carteirinha com frente e verso. Os outros serviços serão conectados nas próximas etapas.</p></div>
+      </section>
+
+      <section class="secondary-page" id="offers-page" aria-labelledby="offers-title" hidden><p class="eyebrow">MAIS PARA SUA ROTINA</p><h1 id="offers-title">Ofertas</h1><div class="empty-state"><span class="empty-icon"><svg><use href="#i-gift"/></svg></span><h2>Vantagens a caminho</h2><p>Os benefícios e parceiros da faculdade aparecerão aqui quando estiverem disponíveis.</p><button class="text-button" data-return>Voltar para a carteirinha <span>→</span></button></div></section>
+      <section class="secondary-page" id="qr-page" aria-labelledby="qr-title" hidden><p class="eyebrow">IDENTIFICAÇÃO NO CAMPUS</p><h1 id="qr-title">QR Code</h1><div class="empty-state"><span class="empty-icon"><svg><use href="#i-qr"/></svg></span><h2>Validação em preparação</h2><p>O QR Code será disponibilizado após a integração com o sistema da faculdade.</p><span class="code-label">Código de teste: <strong data-field="codigoValidacao"></strong></span><button class="text-button" data-return>Voltar para a carteirinha <span>→</span></button></div></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button data-page="home"><svg><use href="#i-home"/></svg><span>Início</span></button>
+      <button data-page="wallet" class="active" aria-current="page"><svg><use href="#i-card"/></svg><span>Carteirinha<br>digital</span></button>
+      <button data-page="offers"><svg><use href="#i-gift"/></svg><span>Ofertas</span></button>
+      <button data-page="qr"><svg><use href="#i-qr"/></svg><span>QR Code</span></button>
+    </nav>
+  </div>
+  <dialog id="physical-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon"><svg><use href="#i-card"/></svg></span><button class="icon-button" id="close-dialog" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div><p class="eyebrow">CARTEIRINHA FÍSICA</p><h2 id="dialog-title">Sua carteirinha, também no bolso.</h2><p>A solicitação estará disponível após a integração com a faculdade. Nesta versão, nenhum pedido é enviado.</p><button class="primary-button" id="confirm-dialog">Entendi<svg><use href="#i-check"/></svg></button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
