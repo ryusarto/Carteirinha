@@ -2,6 +2,7 @@
 
 // Increase this version whenever a published asset or student data changes.
 const VERSION = 'v1';
+const CACHED_RELEASES = new Set(['0.2.0', '0.3.0', '0.4.0']);
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `carteirinha:${new URL(SCOPE).pathname}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
@@ -34,8 +35,13 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   url.hash = '';
-  // Versioned launch and asset URLs bypass older workers. This worker serves
-  // those same files from its complete, content-versioned cache when offline.
+  // Only normalize releases this worker knows. A newer release must reach the
+  // network instead of being trapped in an older worker's application cache.
+  for (const parameter of ['release', 'v']) {
+    const requested = url.searchParams.get(parameter);
+    if (requested !== null && !CACHED_RELEASES.has(requested)) return;
+  }
+  url.searchParams.delete('release');
   url.searchParams.delete('v');
   const key = url.href;
   // Restrict caching to this app's known assets; other Pages projects are untouched.

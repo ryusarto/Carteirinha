@@ -69,4 +69,6 @@ O desenho do código muda a cada 2 segundos enquanto a página QR está visível
 
 A publicação 0.4 usa 20 recursos no cache. Verificações realizadas em WebKit e Chromium: rotação automática, sincronização, pausa ao sair da página, retomada, quatro tamanhos de tela, banner sem sobrepor o botão de sincronização, redução de movimento e leitura das oito imagens offline. Ofertas e frente/verso continuam operantes.
 
-Abra https://ryusarto.github.io/Carteirinha/?v=0.4.0#qr para carregar diretamente a tela atualizada.
+Abra https://ryusarto.github.io/Carteirinha/?release=0.4.0#qr para carregar diretamente a tela atualizada.
+
+Atualização 0.3 → 0.4 verificada usando os arquivos reais do commit anterior. O parâmetro `release` permite sair do cache da versão 0.3; o novo service worker só normaliza versões conhecidas, permitindo que publicações futuras cheguem pela rede. Atalhos antigos de versões conhecidas continuam abrindo o cache atual sem internet.
