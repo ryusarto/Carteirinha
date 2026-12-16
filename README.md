@@ -1,0 +1,54 @@
+# Carteirinha digital
+
+Primeira versão web, responsiva e sem dependências externas. Dados e foto locais de Henrique; RGM de exemplo 1738620783. Faculdade UNICID, curso Fonoaudiologia e validade 12/2028 preservados.
+
+## Abrir
+
+Abra `index.html` no navegador, ou execute `npm start` nesta pasta e acesse http://127.0.0.1:4173. Não precisa instalar pacotes.
+
+Para testar no iPhone, conecte o celular à mesma rede Wi-Fi do Mac e execute `npm run start:lan`. Abra no Safari o endereço `Na mesma rede` exibido pelo terminal, com porta 4174. Mantenha o servidor e o Mac ligados durante o teste. Esse modo permite acesso aos arquivos do aplicativo pelos dispositivos da rede local; não publica na internet. O endereço IP pode mudar quando o Mac troca de rede.
+
+Para criar um ícone no iPhone, atualize a página no Safari, abra Compartilhar e escolha Adicionar à Tela de Início. Use o nome Carteirinha e, se a opção aparecer, mantenha Abrir como App da Web ativado. O projeto inclui ícone Apple de 180 px e manifesto com ícones de 192 e 512 px.
+
+## Publicação no GitHub Pages
+
+O repositório escolhido é `ryusarto/Carteirinha`. O endereço previsto é `https://ryusarto.github.io/Carteirinha/` (a confirmação da publicação deve ser feita pelo Pages).
+
+1. Envie os arquivos deste projeto para a raiz do repositório, incluindo `.github/workflows/pages.yml`.
+2. Em Settings → Pages → Build and deployment → Source, escolha GitHub Actions.
+3. O workflow executa `npm run check` e `npm run build`, e publica apenas `dist/`. Não há instalação de dependências.
+4. Depois de concluir o deploy, abra o endereço HTTPS no Safari do iPhone e aguarde “Pronta para usar offline neste aparelho”.
+5. Adicione esse endereço à Tela de Início. Remova o atalho antigo que aponta para 192.168.15.13.
+
+O site fica hospedado no GitHub e pode ser acessado fora da rede de casa com o Mac desligado. O repositório e a publicação são públicos: nome, foto e dados exibidos na carteirinha ficam acessíveis. Esta publicação contém apenas dados do titular que solicitou o protótipo, com matrícula de exemplo, identificação de protótipo e código sem validação.
+
+## Funcionamento offline
+
+`sw.js` salva os arquivos do aplicativo, incluindo foto e dados, depois do primeiro acesso com internet. O status só confirma o acesso offline após instalar o cache completo. Reabrir e recarregar a carteirinha, frente e verso e a navegação funcionam sem conexão enquanto esse cache estiver no aparelho.
+
+O modo offline requer HTTPS (fornecido pelo GitHub Pages) ou localhost. O endereço HTTP de rede local 192.168.x.x continua servindo para testes online, mas não permite instalar o service worker.
+
+O iOS pode apagar os dados do site por falta de espaço ou ao limpar o Safari; nesse caso, abra novamente com internet. Acesso offline não equivale a validação institucional.
+
+`npm run build` gera uma versão do cache com base no conteúdo dos arquivos, evitando versões antigas após mudanças. Uma atualização instala seu cache completo e assume o controle depois que as telas da versão anterior são fechadas. O cache fica restrito ao caminho deste aplicativo, sem remover caches de outros projetos no mesmo domínio github.io.
+
+## Recursos
+
+- Frente e verso em HTML/CSS, com texto selecionável por tecnologias assistivas; foto original enquadrada via SVG, sem gerar outro rosto.
+- Alternar por toque, deslize horizontal, botões de lado ou teclado (Enter, Espaço e setas com o cartão em foco).
+- Navegação inferior com início, carteirinha, estado vazio de ofertas e estado de preparação do QR Code.
+- Diálogo de solicitação física; nenhum pedido é enviado. Atualizar restaura a frente e confirma os dados locais; não consulta servidor institucional.
+- Layout móvel, áreas seguras, foco visível, semântica acessível e preferência por movimento reduzido.
+- Cache completo para uso offline após o primeiro acesso HTTPS, com indicação de disponibilidade.
+
+## Estrutura
+
+`student.js` contém os dados de demonstração. `app.js` controla a interface. `styles.css` contém os estilos. `assets/henrique.jpg` contém a foto fornecida. `server.mjs` é um servidor local opcional: por padrão usa 127.0.0.1; com `--lan`, aceita conexões da rede local.
+
+Esta etapa é um protótipo funcional de interface. Autenticação, persistência institucional, emissão, consulta de matrícula e validação de QR Code ainda precisam de integração. Não há coleta de dados nem armazenamento de sessão; os arquivos e os dados de demonstração são armazenados em cache no próprio aparelho. A publicação usa o GitHub Pages para hospedar os arquivos.
+
+Verificação de sintaxe: `npm run check`.
+
+Validação executada em navegador WebKit: frente e verso, dados, troca por clique, deslize e teclado, atualização, abertura e fechamento do diálogo, quatro destinos de navegação, preferência por movimento reduzido e ausência de erros de carregamento. Layout verificado em 320 × 667, 390 × 844, 430 × 932 e 1440 × 1000. Capturas: `tela-frente.png` e `tela-verso.png`.
+
+Modo offline verificado em navegador WebKit com o servidor de teste desligado, no caminho raiz e em `/Carteirinha/`: instalação dos 11 recursos, reabertura, recarga, foto, dados e frente/verso. Teste em iPhone físico ainda depende do usuário após a publicação.
