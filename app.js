@@ -242,7 +242,7 @@
     });
     $('#connection-status').textContent = 'Preparando acesso offline…';
     try {
-      await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
+      await navigator.serviceWorker.register('./sw.js?v=0.3.0', { scope: './', updateViaCache: 'none' });
       await navigator.serviceWorker.ready;
       offlineReady = true;
       updateConnectionStatus();

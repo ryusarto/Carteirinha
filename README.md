@@ -30,7 +30,7 @@ O modo offline requer HTTPS (fornecido pelo GitHub Pages) ou localhost. O endere
 
 O iOS pode apagar os dados do site por falta de espaço ou ao limpar o Safari; nesse caso, abra novamente com internet. Acesso offline não equivale a validação institucional.
 
-`npm run build` gera uma versão do cache com base no conteúdo dos arquivos, evitando versões antigas após mudanças. Uma atualização instala seu cache completo e ativa a nova versão. As telas que já usam o mecanismo de atualização recarregam automaticamente quando o controle muda; ao migrar da versão 0.2, recarregue a página após a instalação da atualização. O cache fica restrito ao caminho deste aplicativo, sem remover caches de outros projetos no mesmo domínio github.io.
+`npm run build` gera uma versão do cache com base no conteúdo dos arquivos, evitando versões antigas após mudanças. Uma atualização instala seu cache completo e ativa a nova versão. As telas que já usam o mecanismo de atualização recarregam automaticamente quando o controle muda; ao migrar da versão 0.2, abra `https://ryusarto.github.io/Carteirinha/?v=0.3.0` com internet. Esse endereço e os arquivos versionados evitam o cache antigo e instalam a atualização completa. O cache fica restrito ao caminho deste aplicativo, sem remover caches de outros projetos no mesmo domínio github.io.
 
 ## Recursos
 
@@ -58,3 +58,5 @@ Modo offline verificado em navegador WebKit com o servidor de teste desligado, n
 A interface não exibe rótulos de protótipo, teste ou futura integração. Isso altera a apresentação visual; não cria uma integração institucional. As marcas Café do Campus, Cine Aurora, Livraria Horizonte e Movimento Studio, as condições, os descontos e os cupons são fictícios. O pedido físico é apenas local e não gera emissão ou atendimento externo. Não há cobrança ou validação institucional. O QR Code codifica exclusivamente `https://ryusarto.github.io/Carteirinha/`, sem parâmetros pessoais, e não comprova vínculo acadêmico. O código HRSU-20783 é apenas um identificador visual.
 
 O QR foi gerado com qrcode 8.3 e a leitura do SVG renderizado foi verificada com ZXing. Não há dependência dessas bibliotecas em tempo de execução. O arquivo estático é incluído no pacote offline.
+
+Migração de atualização verificada: navegador Chromium inicialmente com os arquivos e o cache reais da versão 0.2; abertura do link `?v=0.3.0`; substituição do worker, carregamento das quatro ofertas e reabertura offline com QR Code.

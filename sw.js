@@ -33,6 +33,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   url.hash = '';
+  // Versioned launch and asset URLs bypass older workers. This worker serves
+  // those same files from its complete, content-versioned cache when offline.
+  url.searchParams.delete('v');
   const key = url.href;
   // Restrict caching to this app's known assets; other Pages projects are untouched.
   if (!ASSETS.has(key)) return;
