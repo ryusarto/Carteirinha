@@ -20,7 +20,7 @@ O repositório escolhido é `ryusarto/Carteirinha`. O endereço previsto é `htt
 4. Depois de concluir o deploy, abra o endereço HTTPS no Safari do iPhone e aguarde “Pronta para usar offline neste aparelho”.
 5. Adicione esse endereço à Tela de Início. Remova o atalho antigo que aponta para 192.168.15.13.
 
-O site fica hospedado no GitHub e pode ser acessado fora da rede de casa com o Mac desligado. O repositório e a publicação são públicos: nome, foto e dados exibidos na carteirinha ficam acessíveis. Esta publicação contém apenas dados do titular que solicitou o protótipo, com matrícula de exemplo, identificação de protótipo e código sem validação.
+O site fica hospedado no GitHub e pode ser acessado fora da rede de casa com o Mac desligado. O repositório e a publicação são públicos: nome, foto e dados exibidos na carteirinha ficam acessíveis. Esta publicação contém apenas dados do titular que solicitou o protótipo, com matrícula de exemplo. A interface está preparada para uma apresentação ao cliente, sem rótulos de teste nas telas.
 
 ## Funcionamento offline
 
@@ -30,14 +30,14 @@ O modo offline requer HTTPS (fornecido pelo GitHub Pages) ou localhost. O endere
 
 O iOS pode apagar os dados do site por falta de espaço ou ao limpar o Safari; nesse caso, abra novamente com internet. Acesso offline não equivale a validação institucional.
 
-`npm run build` gera uma versão do cache com base no conteúdo dos arquivos, evitando versões antigas após mudanças. Uma atualização instala seu cache completo e assume o controle depois que as telas da versão anterior são fechadas. O cache fica restrito ao caminho deste aplicativo, sem remover caches de outros projetos no mesmo domínio github.io.
+`npm run build` gera uma versão do cache com base no conteúdo dos arquivos, evitando versões antigas após mudanças. Uma atualização instala seu cache completo e ativa a nova versão. As telas que já usam o mecanismo de atualização recarregam automaticamente quando o controle muda; ao migrar da versão 0.2, recarregue a página após a instalação da atualização. O cache fica restrito ao caminho deste aplicativo, sem remover caches de outros projetos no mesmo domínio github.io.
 
 ## Recursos
 
 - Frente e verso em HTML/CSS, com texto selecionável por tecnologias assistivas; foto original enquadrada via SVG, sem gerar outro rosto.
 - Alternar por toque, deslize horizontal, botões de lado ou teclado (Enter, Espaço e setas com o cartão em foco).
-- Navegação inferior com início, carteirinha, estado vazio de ofertas e estado de preparação do QR Code.
-- Diálogo de solicitação física; nenhum pedido é enviado. Atualizar restaura a frente e confirma os dados locais; não consulta servidor institucional.
+- Navegação inferior com início, carteirinha, quatro ofertas fictícias com filtros e cupons e QR Code real para o endereço público do aplicativo.
+- Fluxo de solicitação física demonstrativo, com confirmação e acompanhamento persistidos no localStorage. Nenhum pedido é enviado à faculdade. Atualizar restaura a frente e confirma os dados locais; não consulta servidor institucional.
 - Layout móvel, áreas seguras, foco visível, semântica acessível e preferência por movimento reduzido.
 - Cache completo para uso offline após o primeiro acesso HTTPS, com indicação de disponibilidade.
 
@@ -51,4 +51,10 @@ Verificação de sintaxe: `npm run check`.
 
 Validação executada em navegador WebKit: frente e verso, dados, troca por clique, deslize e teclado, atualização, abertura e fechamento do diálogo, quatro destinos de navegação, preferência por movimento reduzido e ausência de erros de carregamento. Layout verificado em 320 × 667, 390 × 844, 430 × 932 e 1440 × 1000. Capturas: `tela-frente.png` e `tela-verso.png`.
 
-Modo offline verificado em navegador WebKit com o servidor de teste desligado, no caminho raiz e em `/Carteirinha/`: instalação dos 11 recursos, reabertura, recarga, foto, dados e frente/verso. Teste em iPhone físico ainda depende do usuário após a publicação.
+Modo offline verificado em navegador WebKit com o servidor de teste desligado, no caminho raiz e em `/Carteirinha/`: instalação dos 12 recursos, reabertura, recarga, foto, dados e frente/verso. Teste em iPhone físico ainda depende do usuário após a publicação.
+
+## Apresentação ao cliente (0.3)
+
+A interface não exibe rótulos de protótipo, teste ou futura integração. Isso altera a apresentação visual; não cria uma integração institucional. As marcas Café do Campus, Cine Aurora, Livraria Horizonte e Movimento Studio, as condições, os descontos e os cupons são fictícios. O pedido físico é apenas local e não gera emissão ou atendimento externo. Não há cobrança ou validação institucional. O QR Code codifica exclusivamente `https://ryusarto.github.io/Carteirinha/`, sem parâmetros pessoais, e não comprova vínculo acadêmico. O código HRSU-20783 é apenas um identificador visual.
+
+O QR foi gerado com qrcode 8.3 e a leitura do SVG renderizado foi verificada com ZXing. Não há dependência dessas bibliotecas em tempo de execução. O arquivo estático é incluído no pacote offline.

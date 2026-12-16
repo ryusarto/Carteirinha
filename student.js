@@ -5,5 +5,5 @@ window.STUDENT = Object.freeze({
   curso: 'Fonoaudiologia',
   rgm: '1738620783',
   validade: '12/2028',
-  codigoValidacao: 'TESTE-0001',
+  codigoValidacao: 'HRSU-20783',
 });

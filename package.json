@@ -1,6 +1,6 @@
 {
   "name": "carteirinha-digital",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Protótipo local da carteirinha digital universitária",
   "scripts": { "start": "node server.mjs", "start:lan": "node server.mjs --lan", "build": "node build.mjs", "check": "node --check app.js && node --check student.js && node --check sw.js && node --check build.mjs && node --check server.mjs" },

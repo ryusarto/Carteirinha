@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Carteirinha">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="Protótipo da carteirinha digital de Henrique Ryu Sartorelli Uchiyama.">
+  <meta name="description" content="Sua carteirinha digital, seus benefícios e sua vida no campus em um só lugar.">
   <title>Carteirinha digital · Henrique</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -29,6 +29,10 @@
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M11 2v3M15 3v2M2 22h19"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M12 5C8 2 4 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-2-1-6-2-10 1Z"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M7 12h10"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 5 3 11 8 15 5-4 12-10 8-15Z"/></symbol>
       <symbol id="unicid" viewBox="0 0 100 100"><path d="M54 7 68 89 9 40 91 30 25 91Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
@@ -41,7 +45,7 @@
 
     <main id="main-content">
       <section class="wallet-page" id="wallet-page" aria-labelledby="page-title">
-        <div class="page-heading"><div><p class="eyebrow">SEMPRE COM VOCÊ</p><h1 id="page-title">Carteirinha digital</h1></div><span class="test-badge"><span></span>Protótipo</span></div>
+        <div class="page-heading"><div><p class="eyebrow">SEMPRE COM VOCÊ</p><h1 id="page-title">Carteirinha digital</h1></div><span class="campus-badge">UNICID</span></div>
         <div class="card-stage" id="card-stage">
           <div class="card-orientation">
             <button class="student-card" id="student-card" aria-label="Carteirinha, frente. Toque para mostrar o verso." aria-pressed="false" aria-describedby="card-hint">
@@ -52,11 +56,10 @@
                 <span class="student-course" data-field="curso"></span>
                 <span class="student-rgm">RGM: <span data-field="rgm"></span></span>
                 <span class="student-validity">VALIDADE: <span data-field="validade"></span></span>
-                <span class="card-disclaimer">PROTÓTIPO · DADOS DE TESTE</span>
               </span>
               <span class="card-face card-back" id="card-back" aria-hidden="true" inert>
                 <span class="back-copy">Este cartão é de uso pessoal e intransferível. Seu extravio, perda ou roubo deverá ser imediatamente comunicado à Instituição no CAA - Central de Atendimento ao Aluno.<br><br>Se encontrado, favor entregá-lo na portaria da Instituição.</span>
-                <span class="back-footer">PROTÓTIPO · SEM VALIDAÇÃO</span>
+                <span class="back-footer">CARTEIRINHA DIGITAL</span>
                 <span class="back-code">CÓDIGO: <span data-field="codigoValidacao"></span></span>
                 <span class="back-brand">carteirinha</span>
               </span></span>
@@ -74,11 +77,21 @@
       <section class="secondary-page" id="home-page" aria-labelledby="home-title" hidden>
         <p class="eyebrow">BEM-VINDO AO SEU CAMPUS</p><h1 id="home-title">Olá, Henrique<span class="greeting-dot">.</span></h1><p class="secondary-description">Sua vida universitária em um só lugar.</p>
         <button class="home-card" id="open-wallet"><svg><use href="#i-card"/></svg><span><strong>Sua carteirinha digital</strong><span>UNICID · Fonoaudiologia</span></span><svg><use href="#i-arrow"/></svg></button>
-        <div class="info-panel"><span class="test-badge"><span></span>Protótipo</span><h2>O começo de uma nova experiência.</h2><p>Esta primeira versão já tem sua carteirinha com frente e verso. Os outros serviços serão conectados nas próximas etapas.</p></div>
+        <div class="home-shortcuts"><button data-navigate="offers"><svg><use href="#i-gift"/></svg><span>Minhas ofertas</span><svg><use href="#i-arrow"/></svg></button><button data-navigate="qr"><svg><use href="#i-qr"/></svg><span>Meu QR Code</span><svg><use href="#i-arrow"/></svg></button></div>
+        <div class="info-panel benefits-panel"><p class="eyebrow">SER ESTUDANTE TEM SUAS VANTAGENS</p><h2>Mais experiências.<br>Menos despesas.</h2><p>Descubra descontos em cafés, livros, cinema e bem-estar. Tem sempre algo que combina com a sua rotina.</p><button class="text-button" data-navigate="offers">Explorar benefícios <span>→</span></button></div>
       </section>
 
-      <section class="secondary-page" id="offers-page" aria-labelledby="offers-title" hidden><p class="eyebrow">MAIS PARA SUA ROTINA</p><h1 id="offers-title">Ofertas</h1><div class="empty-state"><span class="empty-icon"><svg><use href="#i-gift"/></svg></span><h2>Vantagens a caminho</h2><p>Os benefícios e parceiros da faculdade aparecerão aqui quando estiverem disponíveis.</p><button class="text-button" data-return>Voltar para a carteirinha <span>→</span></button></div></section>
-      <section class="secondary-page" id="qr-page" aria-labelledby="qr-title" hidden><p class="eyebrow">IDENTIFICAÇÃO NO CAMPUS</p><h1 id="qr-title">QR Code</h1><div class="empty-state"><span class="empty-icon"><svg><use href="#i-qr"/></svg></span><h2>Validação em preparação</h2><p>O QR Code será disponibilizado após a integração com o sistema da faculdade.</p><span class="code-label">Código de teste: <strong data-field="codigoValidacao"></strong></span><button class="text-button" data-return>Voltar para a carteirinha <span>→</span></button></div></section>
+      <section class="secondary-page" id="offers-page" aria-labelledby="offers-title" hidden>
+        <p class="eyebrow">MAIS PARA SUA ROTINA</p><h1 id="offers-title">Suas vantagens<span class="greeting-dot">.</span></h1><p class="secondary-description">Pequenos descontos. Grandes momentos.</p>
+        <div class="offers-highlight"><span><svg><use href="#i-gift"/></svg>CLUBE DE BENEFÍCIOS</span><h2>Seu próximo momento<br>vem com desconto.</h2><p>Vantagens especiais para aproveitar todos os dias.</p><span class="highlight-orbit" aria-hidden="true">%</span></div>
+        <div class="offer-filters" role="group" aria-label="Filtrar ofertas"><button data-category="all" class="active" aria-pressed="true">Todas</button><button data-category="food" aria-pressed="false">Alimentação</button><button data-category="culture" aria-pressed="false">Cultura</button><button data-category="education" aria-pressed="false">Educação</button><button data-category="wellness" aria-pressed="false">Bem-estar</button></div>
+        <p class="offers-count" id="offers-count" role="status" aria-live="polite"></p><div class="offers-list" id="offers-list"></div>
+      </section>
+      <section class="secondary-page" id="qr-page" aria-labelledby="qr-title" hidden>
+        <p class="eyebrow">SUA IDENTIDADE DIGITAL</p><h1 id="qr-title">Meu QR Code</h1><p class="secondary-description">Sua carteirinha, pronta para compartilhar.</p>
+        <div class="qr-panel"><div class="qr-student"><span class="mini-avatar"><svg viewBox="300 720 820 1120" role="img" aria-label="Foto de Henrique"><image href="assets/henrique.jpg" width="1290" height="2293"/></svg></span><strong data-field="nome"></strong><span>UNICID · Fonoaudiologia</span></div><a class="qr-image-link" href="https://ryusarto.github.io/Carteirinha/" aria-label="Abrir o site da carteirinha"><img class="qr-image" src="assets/carteirinha-qr.svg" width="248" height="248" alt="QR Code para https://ryusarto.github.io/Carteirinha/"></a><p class="qr-instruction">Aponte a câmera para abrir<br>sua carteirinha digital.</p><span class="qr-id">RGM <span data-field="rgm"></span></span></div>
+        <button class="primary-button" id="share-button">Compartilhar carteirinha<svg><use href="#i-arrow"/></svg></button><p class="local-note" id="share-status" role="status" aria-live="polite">Seu campus sempre com você.</p>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navegação principal">
@@ -88,7 +101,8 @@
       <button data-page="qr"><svg><use href="#i-qr"/></svg><span>QR Code</span></button>
     </nav>
   </div>
-  <dialog id="physical-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon"><svg><use href="#i-card"/></svg></span><button class="icon-button" id="close-dialog" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div><p class="eyebrow">CARTEIRINHA FÍSICA</p><h2 id="dialog-title">Sua carteirinha, também no bolso.</h2><p>A solicitação estará disponível após a integração com a faculdade. Nesta versão, nenhum pedido é enviado.</p><button class="primary-button" id="confirm-dialog">Entendi<svg><use href="#i-check"/></svg></button></dialog>
+  <dialog id="physical-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon"><svg><use href="#i-card"/></svg></span><button class="icon-button" id="close-dialog" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div><p class="eyebrow">CARTEIRINHA FÍSICA</p><h2 id="dialog-title">Sua carteirinha, também no bolso.</h2><p id="physical-description">Confirme seus dados para solicitar sua carteirinha física.</p><dl class="request-details"><div><dt>Estudante</dt><dd data-field="nome"></dd></div><div><dt>Matrícula</dt><dd data-field="rgm"></dd></div><div><dt>Retirada</dt><dd>Central de Atendimento ao Aluno</dd></div></dl><div class="request-progress" id="request-progress" hidden><svg><use href="#i-check"/></svg><span><strong>Solicitação recebida</strong><span>Em preparação · acompanhe por aqui</span></span></div><button class="primary-button" id="confirm-dialog">Confirmar solicitação<svg><use href="#i-check"/></svg></button></dialog>
+  <dialog id="offer-dialog" aria-labelledby="offer-dialog-title"><div class="dialog-top"><span class="dialog-icon" id="offer-dialog-icon"><svg><use href="#i-gift"/></svg></span><button class="icon-button" id="close-offer" aria-label="Fechar oferta"><svg><use href="#i-close"/></svg></button></div><p class="eyebrow" id="offer-partner"></p><h2 id="offer-dialog-title"></h2><p id="offer-description"></p><div class="coupon"><span>SEU CUPOM</span><strong id="offer-coupon"></strong></div><p class="offer-terms" id="offer-terms"></p><button class="primary-button" id="copy-coupon">Copiar cupom<svg><use href="#i-check"/></svg></button><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

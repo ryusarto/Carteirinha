@@ -8,14 +8,17 @@ const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 const FILES = [
   './', './index.html', './styles.css', './app.js', './student.js',
   './manifest.webmanifest', './assets/henrique.jpg', './assets/icon.svg',
-  './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png',
+  './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png', './assets/carteirinha-qr.svg',
 ];
 const ASSETS = new Set(FILES.map((path) => new URL(path, SCOPE).href));
 
 self.addEventListener('install', (event) => {
   // Installation only succeeds if every file, including the portrait, is saved.
-  // Let an older active version finish its session before activating this one.
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([...ASSETS])));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll([...ASSETS]);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
